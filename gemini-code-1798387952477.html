@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Steal An Egg - Exclusive Event Rewards</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    :root {
+      /* Pro Obsidian + Electric Coral / Gold Palette */
+      --bg-base: #0b0c10;
+      --bg-surface: #13151c;
+      --bg-card: linear-gradient(165deg, rgba(28, 31, 42, 0.92), rgba(16, 18, 25, 0.96));
+      --border-glass: rgba(255, 255, 255, 0.09);
+      --border-accent: rgba(255, 107, 74, 0.38);
+
+      --accent-coral: #ff6b4a;
+      --accent-amber: #ffb84d;
+      --accent-rose: #f43f5e;
+      --accent-teal: #2dd4bf;
+
+      --text-primary: #f8fafc;
+      --text-muted: #9aa3b2;
+
+      /* New Button Gradients */
+      --btn-primary: linear-gradient(135deg, #ffb84d 0%, #ff6b4a 100%);
+      --btn-claim: linear-gradient(135deg, #ff5e62 0%, #ff9966 100%);
+      --btn-locker: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 4%, rgba(255, 107, 74, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(255, 184, 77, 0.11) 0%, transparent 48%),
+        radial-gradient(circle at 50% 100%, rgba(244, 63, 94, 0.08) 0%, transparent 55%);
+      background-attachment: fixed;
+    }
+
+    /* Top Live Status Bar */
+    .ticker-bar {
+      background: rgba(14, 16, 22, 0.86);
+      border-bottom: 1px solid var(--border-glass);
+      padding: 11px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-amber);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .ticker-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-teal);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--accent-teal);
+      animation: pulseGlow 1.6s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.65); }
+      70% { transform: scale(1.08); box-shadow: 0 0 0 8px rgba(45, 212, 191, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+    }
+
+    .live-pill {
+      color: #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stat-flash {
+      transition: transform 0.22s ease, color 0.22s ease, text-shadow 0.22s ease;
+    }
+
+    .stat-flash.bump {
+      transform: scale(1.12);
+      text-shadow: 0 0 10px rgba(255, 184, 77, 0.55);
+    }
+
+    .container {
+      max-width: 490px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    /* Hero Header Card */
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 26px;
+      padding: 26px 18px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255, 184, 77, 0.35), transparent 45%, rgba(255, 107, 74, 0.3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .game-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      border: 2px solid rgba(255, 184, 77, 0.75);
+      box-shadow: 0 10px 28px rgba(255, 107, 74, 0.28);
+      margin-bottom: 12px;
+      object-fit: cover;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #ffffff 10%, var(--accent-amber) 55%, var(--accent-coral) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .trust-badges-wrapper {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .trust-badge {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-badge i {
+      color: var(--accent-amber);
+    }
+
+    .stock-banner {
+      background: linear-gradient(90deg, rgba(255, 107, 74, 0.14), rgba(255, 184, 77, 0.12));
+      border: 1px solid var(--border-accent);
+      border-radius: 15px;
+      padding: 11px 14px;
+      margin-top: 16px;
+      font-size: 11px;
+      color: #f8fafc;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stock-banner i {
+      color: var(--accent-coral);
+    }
+
+    /* Private Servers Box */
+    .private-servers-section {
+      margin-bottom: 18px;
+      background: rgba(19, 21, 28, 0.85);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 15px;
+      backdrop-filter: blur(14px);
+    }
+
+    .ps-header {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent-amber);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ps-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 13px;
+      text-align: left;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .ps-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .ps-badge-top {
+      font-size: 9px;
+      font-weight: 800;
+      background: rgba(45, 212, 191, 0.14);
+      color: var(--accent-teal);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 7px;
+    }
+
+    .ps-badge-top.full {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fb7185;
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .ps-capacity {
+      font-size: 11.5px;
+      color: var(--text-primary);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .ps-id {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      margin-bottom: 11px;
+      font-weight: 600;
+    }
+
+    .btn-join-ps {
+      width: 100%;
+      background: var(--btn-primary);
+      color: #140e0b;
+      border: none;
+      padding: 9px 0;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 11px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 6px 18px rgba(255, 107, 74, 0.28);
+    }
+
+    .btn-join-ps:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 8px 22px rgba(255, 107, 74, 0.4);
+    }
+
+    .btn-join-ps:active {
+      transform: scale(0.96);
+    }
+
+    /* Search Bar */
+    .search-box-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-box-wrap input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 13px 16px 13px 42px;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .search-box-wrap input:focus {
+      border-color: var(--accent-coral);
+      box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.16);
+    }
+
+    .search-box-wrap input::placeholder {
+      color: #6b7280;
+    }
+
+    .search-box-wrap i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent-amber);
+      font-size: 14px;
+    }
+
+    .no-results-msg {
+      display: none;
+      text-align: center;
+      padding: 28px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Category Pills */
+    .filter-wrapper {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .filter-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glass);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--btn-primary);
+      color: #140e0b;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(255, 107, 74, 0.32);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 20px 0 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      border-bottom: 1px solid var(--border-glass);
+      padding-bottom: 8px;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Reward Cards */
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 14px 11px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .item-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 107, 74, 0.16);
+    }
+
+    .card-stock-badge {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      background: linear-gradient(135deg, var(--accent-rose), var(--accent-coral));
+      color: #ffffff;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.35);
+    }
+
+    .img-container {
+      width: 100%;
+      height: 104px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 9px;
+      overflow: hidden;
+      border-radius: 15px;
+      background: rgba(9, 10, 14, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .img-container img {
+      max-width: 88%;
+      max-height: 88%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+    }
+
+    .title-text {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .btn-claim {
+      width: 100%;
+      background: var(--btn-claim);
+      color: #ffffff;
+      border: none;
+      padding: 10.5px 0;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 94, 98, 0.32);
+      transition: transform 0.16s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-claim:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 8px 22px rgba(255, 94, 98, 0.45);
+    }
+
+    .btn-claim:active {
+      transform: scale(0.96);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 7, 10, 0.88);
+      backdrop-filter: blur(14px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: linear-gradient(165deg, #1a1d27, #0e1016);
+      border: 1px solid var(--border-accent);
+      border-radius: 26px;
+      width: 100%;
+      max-width: 400px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 107, 74, 0.14);
+      transform: scale(0.93);
+      transition: transform 0.22s ease;
+    }
+
+    .modal-overlay.active .modal-box {
+      transform: scale(1);
+    }
+
+    .input-style {
+      position: relative;
+      margin: 16px 0 12px;
+    }
+
+    .input-style input {
+      width: 100%;
+      background: #0b0c10;
+      border: 1px solid var(--border-glass);
+      padding: 13px 14px 13px 40px;
+      border-radius: 14px;
+      color: #ffffff;
+      font-size: 13.5px;
+      outline: none;
+      font-weight: 600;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-style input:focus {
+      border-color: var(--accent-coral);
+      box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.16);
+    }
+
+    .input-style i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent-amber);
+    }
+
+    .btn-action {
+      width: 100%;
+      background: var(--btn-primary);
+      color: #140e0b;
+      border: none;
+      padding: 13.5px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      box-shadow: 0 8px 24px rgba(255, 107, 74, 0.34);
+      transition: filter 0.18s ease, transform 0.16s ease;
+    }
+
+    .btn-action:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-action:active {
+      transform: scale(0.97);
+    }
+
+    /* Generator Modal */
+    .gen-header-title {
+      color: var(--accent-amber);
+      font-size: 13.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .avatar-circle {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-coral);
+      box-shadow: 0 0 24px rgba(255, 107, 74, 0.32);
+      margin: 0 auto 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #13151c;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-circle i {
+      font-size: 30px;
+      color: var(--accent-amber);
+    }
+
+    .scanner-line {
+      position: absolute;
+      width: 100%;
+      height: 3px;
+      background: var(--accent-amber);
+      box-shadow: 0 0 12px var(--accent-amber);
+      animation: scanLine 1.4s linear infinite;
+    }
+
+    @keyframes scanLine {
+      0% { top: 0%; }
+      50% { top: 100%; }
+      100% { top: 0%; }
+    }
+
+    .user-name-display {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .status-sub-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-coral);
+      margin-bottom: 14px;
+    }
+
+    .steps-container {
+      background: #0b0c10;
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      transition: all 0.25s ease;
+    }
+
+    .step-row.active {
+      background: rgba(255, 107, 74, 0.12);
+      border: 1px solid var(--border-accent);
+    }
+
+    .step-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #1d202b;
+      color: #9aa3b2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .step-row.completed .step-icon {
+      background: var(--accent-teal);
+      color: #0b0c10;
+    }
+
+    .step-row.active .step-icon {
+      background: var(--btn-primary);
+      color: #140e0b;
+      box-shadow: 0 0 12px rgba(255, 184, 77, 0.45);
+    }
+
+    .step-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .step-row.completed .step-title,
+    .step-row.active .step-title {
+      color: #ffffff;
+    }
+
+    .step-sub {
+      font-size: 10px;
+      color: #6b7280;
+      margin-top: 1px;
+    }
+
+    .step-row.completed .step-sub {
+      color: var(--accent-teal);
+    }
+
+    .step-row.active .step-sub {
+      color: var(--accent-amber);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 7px;
+      background: #0b0c10;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-glass);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--btn-primary);
+      transition: width 0.4s ease;
+    }
+
+    .cpa-instruction-box {
+      display: none;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(255, 184, 77, 0.45);
+      border-radius: 15px;
+      padding: 13px;
+      margin-top: 12px;
+      text-align: center;
+      animation: fadeUp 0.35s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-locker {
+      width: 100%;
+      background: var(--btn-locker);
+      color: #ffffff;
+      border: none;
+      padding: 13.5px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      box-shadow: 0 8px 22px rgba(234, 88, 12, 0.38);
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: filter 0.18s ease, transform 0.16s ease;
+    }
+
+    .btn-locker:hover {
+      filter: brightness(1.07);
+    }
+
+    .btn-locker:active {
+      transform: scale(0.97);
+    }
+
+    /* Live Claim Toast */
+    .toast-notification {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(19, 21, 28, 0.94);
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 18px rgba(255, 107, 74, 0.18);
+      border-radius: 17px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 99999;
+      backdrop-filter: blur(14px);
+      transform: translateY(130px);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .toast-notification.show {
+      transform: translateY(0);
+    }
+
+    .toast-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: rgba(255, 107, 74, 0.15);
+      border: 1px solid var(--border-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-amber);
+    }
+
+    .toast-text {
+      font-size: 11px;
+      text-align: left;
+    }
+
+    .toast-text strong {
+      color: #ffffff;
+      display: block;
+    }
+
+    .toast-text span {
+      color: var(--accent-amber);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <!-- Dynamic Ticker Bar -->
+  <div class="ticker-bar">
+    <div class="ticker-left">
+      <div class="pulse-dot"></div>
+      <span>Server Status: ONLINE (US-East-1)</span>
+    </div>
+    <span class="live-pill">
+      <i class="fa-solid fa-users"></i>
+      <strong id="onlineCount" class="stat-flash">1,842</strong> Online
+    </span>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="hero-card">
+      <img src="https://i.ibb.co/q3Gqm13b/IMG-2939.png" alt="Steal An Egg" class="game-icon" />
+      <h1 class="hero-title">STEAL AN EGG</h1>
+      <p class="hero-subtitle">Official Item Distribution Center 2026</p>
+
+      <div class="trust-badges-wrapper">
+        <div class="trust-badge"><i class="fa-solid fa-shield-halved"></i> No Password Needed</div>
+        <div class="trust-badge"><i class="fa-solid fa-bolt"></i> Instant Delivery</div>
+        <div class="trust-badge"><i class="fa-solid fa-check-circle"></i> 100% Free</div>
+      </div>
+
+      <div class="stock-banner">
+        <span><i class="fa-solid fa-fire"></i> TODAY'S EVENT DROP</span>
+        <span>REMAINING: <strong id="remainingItems" class="stat-flash" style="color:#fb7185;">14 ITEMS</strong></span>
+      </div>
+    </div>
+
+    <!-- PRIVATE SERVERS SECTION -->
+    <div class="private-servers-section">
+      <div class="ps-header">
+        <i class="fa-solid fa-server"></i> Active Private Servers
+      </div>
+      <div class="ps-grid">
+        <div class="ps-card">
+          <span class="ps-badge-top" id="ps1Badge">+1 Slot Open</span>
+          <div class="ps-capacity" id="ps1Capacity">0 of 1 people max</div>
+          <div class="ps-id">ID: 2e9a-4f2b</div>
+          <button class="btn-join-ps" onclick="startClaim('Private Server #1', 'https://i.ibb.co/q3Gqm13b/IMG-2939.png')">Join</button>
+        </div>
+        <div class="ps-card">
+          <span class="ps-badge-top" id="ps2Badge">+1 Slot Open</span>
+          <div class="ps-capacity" id="ps2Capacity">0 of 1 people max</div>
+          <div class="ps-id">ID: 57eed-4a9d</div>
+          <button class="btn-join-ps" onclick="startClaim('Private Server #2', 'https://i.ibb.co/q3Gqm13b/IMG-2939.png')">Join</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-box-wrap">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="Search rewards (e.g. Aurora Gragon, Alien Trail)..." />
+    </div>
+
+    <!-- Filter Pills -->
+    <div class="filter-wrapper">
+      <button class="chip-btn active" onclick="filterItems('all', this)">All Rewards</button>
+      <button class="chip-btn" onclick="filterItems('pets', this)">Pets</button>
+      <button class="chip-btn" onclick="filterItems('trails', this)">Trails</button>
+      <button class="chip-btn" onclick="filterItems('eggs', this)">Eggs</button>
+    </div>
+
+    <!-- No Search Results -->
+    <div class="no-results-msg" id="noResultsMsg">
+      <i class="fa-solid fa-circle-exclamation" style="font-size:24px; color:#ff6b4a; margin-bottom:8px;"></i>
+      <div>No rewards found matching your search.</div>
+    </div>
+
+    <!-- SECTION 1: PETS -->
+    <div class="section-group" data-section="pets">
+      <div class="section-header">
+        <i class="fa-solid fa-dragon" style="color:var(--accent-amber);"></i> Pets &amp; Event Rewards
+      </div>
+      <div class="items-grid">
+        <div class="item-card" data-category="pets">
+          <span class="card-stock-badge">NEW DROP</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/R597S5z/67333-C50-2-E3-D-46-A5-95-E0-7-C6-EDCD22-B14.png" alt="AURORA GRAGON" />
+          </div>
+          <div class="title-text">AURORA GRAGON</div>
+          <button class="btn-claim" onclick="startClaim('AURORA GRAGON', 'https://i.ibb.co/R597S5z/67333-C50-2-E3-D-46-A5-95-E0-7-C6-EDCD22-B14.png')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <span class="card-stock-badge">HOT</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/73SyxGC/A1-AB8805-C805-415-A-835-D-6831-FBC3-C11-A.png" alt="TITAN ZERO" />
+          </div>
+          <div class="title-text">TITAN ZERO</div>
+          <button class="btn-claim" onclick="startClaim('TITAN ZERO', 'https://i.ibb.co/73SyxGC/A1-AB8805-C805-415-A-835-D-6831-FBC3-C11-A.png')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <span class="card-stock-badge">RARE</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/ksQwYN2f/3-B8-C7-EE5-CFBF-4-A0-A-9294-423-AE9-F18-A17.png" alt="THE ABOMINABLE" />
+          </div>
+          <div class="title-text">THE ABOMINABLE</div>
+          <button class="btn-claim" onclick="startClaim('THE ABOMINABLE', 'https://i.ibb.co/ksQwYN2f/3-B8-C7-EE5-CFBF-4-A0-A-9294-423-AE9-F18-A17.png')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <span class="card-stock-badge">LIMITED</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/TMcMVDPY/E7154-EFD-4897-413-A-A372-FA4-C97-C1-CD16.png" alt="DOOM TIGER" />
+          </div>
+          <div class="title-text">DOOM TIGER</div>
+          <button class="btn-claim" onclick="startClaim('DOOM TIGER', 'https://i.ibb.co/TMcMVDPY/E7154-EFD-4897-413-A-A372-FA4-C97-C1-CD16.png')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <span class="card-stock-badge">MYTHIC</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/FkNBdsKz/780-CAB0-D-F10-C-44-D2-A4-E7-283-ADD8-E4-D3-D.png" alt="PRISMATIC BEHEMOTH" />
+          </div>
+          <div class="title-text">PRISMATIC BEHEMOTH</div>
+          <button class="btn-claim" onclick="startClaim('PRISMATIC BEHEMOTH', 'https://i.ibb.co/FkNBdsKz/780-CAB0-D-F10-C-44-D2-A4-E7-283-ADD8-E4-D3-D.png')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <span class="card-stock-badge">EXCLUSIVE</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/TMLdQqMd/21-ABE78-D-1-FB4-44-D8-BCB3-2-B45-F6-C7742-B.png" alt="KING PRISMTUSK" />
+          </div>
+          <div class="title-text">KING PRISMTUSK</div>
+          <button class="btn-claim" onclick="startClaim('KING PRISMTUSK', 'https://i.ibb.co/TMLdQqMd/21-ABE78-D-1-FB4-44-D8-BCB3-2-B45-F6-C7742-B.png')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <span class="card-stock-badge">HOT DROP</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/XfBVqmSw/FA6-D00-D4-7457-435-A-BCFE-F303658-CC56-D.png" alt="PUMPKIN KING" />
+          </div>
+          <div class="title-text">PUMPKIN KING</div>
+          <button class="btn-claim" onclick="startClaim('PUMPKIN KING', 'https://i.ibb.co/XfBVqmSw/FA6-D00-D4-7457-435-A-BCFE-F303658-CC56-D.png')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <span class="card-stock-badge">RARE</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/dJWcQDSM/D15873-D5-DEED-4-DAE-9-AE8-82-AFE480-F100.png" alt="VOIDSEER PUMPKIN" />
+          </div>
+          <div class="title-text">VOIDSEER PUMPKIN</div>
+          <button class="btn-claim" onclick="startClaim('VOIDSEER PUMPKIN', 'https://i.ibb.co/dJWcQDSM/D15873-D5-DEED-4-DAE-9-AE8-82-AFE480-F100.png')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <span class="card-stock-badge">LIMITED</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/xKKv0bb4/IMG-2040.jpg" alt="CURSED MONARCH" />
+          </div>
+          <div class="title-text">CURSED MONARCH</div>
+          <button class="btn-claim" onclick="startClaim('CURSED MONARCH', 'https://i.ibb.co/xKKv0bb4/IMG-2040.jpg')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <span class="card-stock-badge">EVENT</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/ZpPG4vCf/IMG-2042.jpg" alt="BONE EMPEROR" />
+          </div>
+          <div class="title-text">BONE EMPEROR</div>
+          <button class="btn-claim" onclick="startClaim('BONE EMPEROR', 'https://i.ibb.co/ZpPG4vCf/IMG-2042.jpg')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <span class="card-stock-badge">EXCLUSIVE</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/SwFpHBdP/IMG-2043.jpg" alt="ZOMBIFIED EMPEROR" />
+          </div>
+          <div class="title-text">ZOMBIFIED EMPEROR</div>
+          <button class="btn-claim" onclick="startClaim('ZOMBIFIED EMPEROR', 'https://i.ibb.co/SwFpHBdP/IMG-2043.jpg')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <span class="card-stock-badge">FREE DROP</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/N6mW71QQ/IMG-2044.jpg" alt="100K CANDYCORN" />
+          </div>
+          <div class="title-text">100K CANDYCORN</div>
+          <button class="btn-claim" onclick="startClaim('100K CANDYCORN', 'https://i.ibb.co/N6mW71QQ/IMG-2044.jpg')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <span class="card-stock-badge">SPECIAL</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/s9zCNJbV/IMG-2045.jpg" alt="PUMPKIN GOLEM" />
+          </div>
+          <div class="title-text">PUMPKIN GOLEM</div>
+          <button class="btn-claim" onclick="startClaim('PUMPKIN GOLEM', 'https://i.ibb.co/s9zCNJbV/IMG-2045.jpg')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <span class="card-stock-badge">MYTHIC</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/ZRF8GZKX/IMG-2046.jpg" alt="SPIRIT WORLD GUARDIAN" />
+          </div>
+          <div class="title-text">SPIRIT WORLD GUARDIAN</div>
+          <button class="btn-claim" onclick="startClaim('SPIRIT WORLD GUARDIAN', 'https://i.ibb.co/ZRF8GZKX/IMG-2046.jpg')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <span class="card-stock-badge">ONLY 2 LEFT</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/1JXXCMbd/8-A37-C964-BB6-B-46-EE-9-B45-AB81-C8639-E7-E.png" alt="CELESTIAL STARLION" />
+          </div>
+          <div class="title-text">CELESTIAL STARLION</div>
+          <button class="btn-claim" onclick="startClaim('CELESTIAL STARLION', 'https://i.ibb.co/1JXXCMbd/8-A37-C964-BB6-B-46-EE-9-B45-AB81-C8639-E7-E.png')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <span class="card-stock-badge">ONLY 1 LEFT</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/d411rRn0/59-DFD56-A-0-C66-4-C62-82-F0-CE541-B29-F8-E1.png" alt="ROYAL SKYWHALE" />
+          </div>
+          <div class="title-text">ROYAL SKYWHALE</div>
+          <button class="btn-claim" onclick="startClaim('ROYAL SKYWHALE', 'https://i.ibb.co/d411rRn0/59-DFD56-A-0-C66-4-C62-82-F0-CE541-B29-F8-E1.png')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <div class="img-container">
+            <img src="https://static.wikia.nocookie.net/stealanegg/images/3/30/67.png" alt="67" />
+          </div>
+          <div class="title-text">67</div>
+          <button class="btn-claim" onclick="startClaim('67', 'https://static.wikia.nocookie.net/stealanegg/images/3/30/67.png')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="pets">
+          <div class="img-container">
+            <img src="https://static.wikia.nocookie.net/stealanegg/images/0/0a/Experiment_-001.png" alt="Experiment #001" />
+          </div>
+          <div class="title-text">Experiment #001</div>
+          <button class="btn-claim" onclick="startClaim('Experiment #001', 'https://static.wikia.nocookie.net/stealanegg/images/0/0a/Experiment_-001.png')">Claim Item</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: TRAILS -->
+    <div class="section-group" data-section="trails">
+      <div class="section-header">
+        <i class="fa-solid fa-bolt" style="color:var(--accent-amber);"></i> Trails
+      </div>
+      <div class="items-grid">
+        <div class="item-card" data-category="trails">
+          <span class="card-stock-badge">NEW DROP</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/4g13HCjy/8-DE2-B864-F115-4-FE1-9227-BF2109-FB635-D.png" alt="BROCKODILE TREADMILL" />
+          </div>
+          <div class="title-text">BROCKODILE TREADMILL</div>
+          <button class="btn-claim" onclick="startClaim('BROCKODILE TREADMILL', 'https://i.ibb.co/4g13HCjy/8-DE2-B864-F115-4-FE1-9227-BF2109-FB635-D.png')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="trails">
+          <span class="card-stock-badge">HOT</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/pj6rg55G/51-A1-A963-7-B0-D-47-D5-AF3-D-0-F8-DE8724772.png" alt="ALIEN TREADMILL" />
+          </div>
+          <div class="title-text">ALIEN TREADMILL</div>
+          <button class="btn-claim" onclick="startClaim('ALIEN TREADMILL', 'https://i.ibb.co/pj6rg55G/51-A1-A963-7-B0-D-47-D5-AF3-D-0-F8-DE8724772.png')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="trails">
+          <span class="card-stock-badge">NEW</span>
+          <div class="img-container">
+            <img src="https://i.ibb.co/N2b0hhBF/69-B203-F3-CC12-40-CB-B7-D5-C60539-DDF3-FC.png" alt="ALIEN TRAIL" />
+          </div>
+          <div class="title-text">ALIEN TRAIL</div>
+          <button class="btn-claim" onclick="startClaim('ALIEN TRAIL', 'https://i.ibb.co/N2b0hhBF/69-B203-F3-CC12-40-CB-B7-D5-C60539-DDF3-FC.png')">Claim Item</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: EGGS -->
+    <div class="section-group" data-section="eggs">
+      <div class="section-header">
+        <i class="fa-solid fa-egg" style="color:var(--accent-amber);"></i> Eggs
+      </div>
+      <div class="items-grid">
+        <div class="item-card" data-category="eggs">
+          <div class="img-container">
+            <img src="https://static.wikia.nocookie.net/stealanegg/images/a/a9/ArchAngel_Egg.png" alt="ArchAngel Egg" />
+          </div>
+          <div class="title-text">ArchAngel Egg</div>
+          <button class="btn-claim" onclick="startClaim('ArchAngel Egg', 'https://static.wikia.nocookie.net/stealanegg/images/a/a9/ArchAngel_Egg.png')">Claim Item</button>
+        </div>
+
+        <div class="item-card" data-category="eggs">
+          <div class="img-container">
+            <img src="https://static.wikia.nocookie.net/stealanegg/images/1/1b/World_Burner_Egg.png" alt="World Burner Egg" />
+          </div>
+          <div class="title-text">World Burner Egg</div>
+          <button class="btn-claim" onclick="startClaim('World Burner Egg', 'https://static.wikia.nocookie.net/stealanegg/images/1/1b/World_Burner_Egg.png')">Claim Item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 1: Username Input -->
+  <div class="modal-overlay" id="userModal">
+    <div class="modal-box">
+      <h3 style="font-size: 19px; font-weight: 800; color: var(--accent-amber);">ROBLOX VERIFICATION</h3>
+      <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">
+        Enter your Roblox Username to deliver reward.
+      </p>
+      <div class="input-style">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" id="username" placeholder="Roblox Username" />
+      </div>
+      <button class="btn-action" onclick="submitUser()">Start Delivery Process</button>
+    </div>
+  </div>
+
+  <!-- Modal 2: Progression Generator -->
+  <div class="modal-overlay" id="loaderModal">
+    <div class="modal-box">
+      <div class="gen-header-title">
+        <span>CLAIMING: <span id="genItemHeader" style="color:#ffffff;">ITEM</span></span>
+      </div>
+      <div class="avatar-circle">
+        <i class="fa-solid fa-user"></i>
+        <div class="scanner-line"></div>
+      </div>
+      <div class="user-name-display" id="genUsername">username</div>
+      <div class="status-sub-text" id="statusTextDisplay">Connecting to server...</div>
+      <div class="steps-container">
+        <div class="step-row" id="step1">
+          <div class="step-icon" id="step1-icon">1</div>
+          <div class="step-text">
+            <div class="step-title">Locating account</div>
+            <div class="step-sub" id="step1-sub">Searching Roblox servers...</div>
+          </div>
+        </div>
+        <div class="step-row" id="step2">
+          <div class="step-icon" id="step2-icon">2</div>
+          <div class="step-text">
+            <div class="step-title">Generating item</div>
+            <div class="step-sub" id="step2-sub">Preparing your drop...</div>
+          </div>
+        </div>
+        <div class="step-row" id="step3">
+          <div class="step-icon" id="step3-icon">3</div>
+          <div class="step-text">
+            <div class="step-title">Encrypting transfer</div>
+            <div class="step-sub" id="step3-sub">Securing your item...</div>
+          </div>
+        </div>
+        <div class="step-row" id="step4">
+          <div class="step-icon" id="step4-icon">4</div>
+          <div class="step-text">
+            <div class="step-title">Ready to deliver</div>
+            <div class="step-sub" id="step4-sub">Waiting for verification...</div>
+          </div>
+        </div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="fillBar"></div>
+      </div>
+      <div class="cpa-instruction-box" id="cpaInstructionBox">
+        <div style="font-size:12px; font-weight:800; color:#fbbf24; margin-bottom:4px;">
+          TRANSFER HELD (Anti-Bot Check)
+        </div>
+        <div style="font-size:11px; color:#cbd5e1;">
+          Complete <strong>1 Quick Task</strong> to bypass anti-bot protection and instantly drop the item into your Roblox inventory.
+        </div>
+        <button class="btn-locker" onclick="openLocker();">
+          <i class="fa-solid fa-shield-halved"></i> VERIFY &amp; CLAIM ITEM
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Claim Toast Notification -->
+  <div class="toast-notification" id="claimToast">
+    <div class="toast-avatar"><i class="fa-solid fa-gift"></i></div>
+    <div class="toast-text">
+      <strong id="toastUser">Liam_US</strong>
+      <span>claimed <span id="toastItem">Alien Trail</span></span>
+    </div>
+  </div>
+
+  <script>
+    let currentItem = '';
+    let currentImg = '';
+    const LOCKER_URL = 'https://apptrck.org/cl/i/l7vq16';
+
+    function openLocker() {
+      const user = (document.getElementById('genUsername')?.innerText || '').trim();
+      const params = new URLSearchParams();
+      if (currentItem) params.set('item', currentItem);
+      if (user && user !== 'username') params.set('user', user);
+
+      const query = params.toString();
+      const targetUrl = query ? `${LOCKER_URL}${LOCKER_URL.includes('?') ? '&' : '?'}${query}` : LOCKER_URL;
+
+      const win = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      if (!win) {
+        window.location.href = targetUrl;
+      }
+    }
+
+    // ================================================
+    // LIVE COUNTERS (Online Users + 15s Stock Decay)
+    // ================================================
+    const STORAGE_KEY = 'sae_live_state_v1';
+    const DEFAULT_ONLINE = 1842;
+    const DEFAULT_ITEMS = 14;
+    const MIN_ITEMS = 1;
+    const MAX_ITEMS = 14;
+    const ITEM_TICK_MS = 15000;
+    const ONLINE_TICK_MS = 3200;
+
+    function loadLiveState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { online: DEFAULT_ONLINE, items: DEFAULT_ITEMS, lastItemTick: Date.now() };
+        const parsed = JSON.parse(raw);
+        return {
+          online: Number.isFinite(parsed.online) ? parsed.online : DEFAULT_ONLINE,
+          items: Number.isFinite(parsed.items) ? parsed.items : DEFAULT_ITEMS,
+          lastItemTick: Number.isFinite(parsed.lastItemTick) ? parsed.lastItemTick : Date.now()
+        };
+      } catch (_) {
+        return { online: DEFAULT_ONLINE, items: DEFAULT_ITEMS, lastItemTick: Date.now() };
+      }
+    }
+
+    let liveState = loadLiveState();
+
+    function saveLiveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(liveState));
+      } catch (_) {}
+    }
+
+    function bumpStat(el) {
+      if (!el) return;
+      el.classList.remove('bump');
+      void el.offsetWidth;
+      el.classList.add('bump');
+      setTimeout(() => el.classList.remove('bump'), 240);
+    }
+
+    function updatePrivateServersUI() {
+      const ps1Open = liveState.items > 4;
+      const ps2Open = liveState.items > 9 || (Math.floor(liveState.online / 25) % 2 === 0);
+
+      const ps1Badge = document.getElementById('ps1Badge');
+      const ps1Cap = document.getElementById('ps1Capacity');
+      const ps2Badge = document.getElementById('ps2Badge');
+      const ps2Cap = document.getElementById('ps2Capacity');
+
+      if (ps1Badge && ps1Cap) {
+        ps1Badge.textContent = ps1Open ? '+1 Slot Open' : 'Joining...';
+        ps1Badge.className = ps1Open ? 'ps-badge-top' : 'ps-badge-top full';
+        ps1Cap.textContent = ps1Open ? '0 of 1 people max' : '1 of 1 people max';
+      }
+
+      if (ps2Badge && ps2Cap) {
+        ps2Badge.textContent = ps2Open ? '+1 Slot Open' : 'Joining...';
+        ps2Badge.className = ps2Open ? 'ps-badge-top' : 'ps-badge-top full';
+        ps2Cap.textContent = ps2Open ? '0 of 1 people max' : '1 of 1 people max';
+      }
+    }
+
+    function renderStats(animate = false) {
+      const onlineEl = document.getElementById('onlineCount');
+      const itemsEl = document.getElementById('remainingItems');
+
+      if (onlineEl) {
+        onlineEl.textContent = Math.round(liveState.online).toLocaleString('en-US');
+        if (animate) bumpStat(onlineEl);
+      }
+
+      if (itemsEl) {
+        const count = Math.max(MIN_ITEMS, Math.min(MAX_ITEMS, liveState.items));
+        itemsEl.textContent = `${count} ${count === 1 ? 'ITEM' : 'ITEMS'}`;
+        if (animate) bumpStat(itemsEl);
+      }
+
+      updatePrivateServersUI();
+    }
+
+    function catchUpElapsedItemDrops() {
+      const now = Date.now();
+      const elapsedTicks = Math.floor((now - liveState.lastItemTick) / ITEM_TICK_MS);
+      if (elapsedTicks > 0 && liveState.items > MIN_ITEMS) {
+        liveState.items = Math.max(MIN_ITEMS, liveState.items - elapsedTicks);
+      }
+      liveState.lastItemTick = now;
+      saveLiveState();
+    }
+
+    function tickOnlineVisitors() {
+      const target = DEFAULT_ONLINE;
+      const pull = (target - liveState.online) * 0.08;
+      const delta = Math.floor(Math.random() * 19) - 9 + Math.round(pull);
+      liveState.online = Math.max(1520, Math.min(2290, liveState.online + delta));
+      saveLiveState();
+      renderStats(true);
+    }
+
+    function tickRemainingItems() {
+      if (liveState.items > MIN_ITEMS) {
+        liveState.items -= 1;
+      } else {
+        liveState.items = 6;
+      }
+      liveState.lastItemTick = Date.now();
+      saveLiveState();
+      renderStats(true);
+    }
+
+    catchUpElapsedItemDrops();
+    renderStats(false);
+
+    setInterval(tickOnlineVisitors, ONLINE_TICK_MS);
+    setInterval(tickRemainingItems, ITEM_TICK_MS);
+
+    function handleSearch() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const items = document.querySelectorAll('.item-card');
+      const groups = document.querySelectorAll('.section-group');
+      let visibleCount = 0;
+
+      items.forEach(item => {
+        const title = item.querySelector('.title-text').innerText.toLowerCase();
+        if (title.includes(query)) {
+          item.style.display = 'flex';
+          visibleCount++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      groups.forEach(group => {
+        const visibleInGroup = group.querySelectorAll('.item-card[style="display: flex;"]');
+        if (query === '') {
+          group.style.display = 'block';
+        } else if (visibleInGroup.length === 0) {
+          group.style.display = 'none';
+        } else {
+          group.style.display = 'block';
+        }
+      });
+
+      const noResults = document.getElementById('noResultsMsg');
+      noResults.style.display = (visibleCount === 0 && query !== '') ? 'block' : 'none';
+    }
+
+    function filterItems(category, btn) {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('noResultsMsg').style.display = 'none';
+
+      document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const groups = document.querySelectorAll('.section-group');
+      groups.forEach(group => {
+        const items = group.querySelectorAll('.item-card');
+        items.forEach(i => i.style.display = 'flex');
+
+        if (category === 'all' || group.dataset.section === category) {
+          group.style.display = 'block';
+        } else {
+          group.style.display = 'none';
+        }
+      });
+    }
+
+    function startClaim(name, imgUrl) {
+      currentItem = name;
+      currentImg = imgUrl;
+      document.getElementById('userModal').classList.add('active');
+    }
+
+    function submitUser() {
+      const user = document.getElementById('username').value.trim();
+      if (!user) return;
+
+      document.getElementById('userModal').classList.remove('active');
+      document.getElementById('loaderModal').classList.add('active');
+
+      document.getElementById('genItemHeader').innerText = currentItem;
+      document.getElementById('genUsername').innerText = user;
+
+      resetGeneratorUI(user);
+      runGeneratorAnimation(user);
+    }
+
+    function resetGeneratorUI(user) {
+      document.getElementById('fillBar').style.width = '0%';
+      document.getElementById('cpaInstructionBox').style.display = 'none';
+
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById('step' + i);
+        const icon = document.getElementById('step' + i + '-icon');
+        el.className = 'step-row';
+        icon.innerHTML = i;
+      }
+
+      document.getElementById('step1-sub').innerText = 'Searching Roblox servers...';
+      document.getElementById('step2-sub').innerText = 'Preparing your drop...';
+      document.getElementById('step3-sub').innerText = 'Securing your item...';
+      document.getElementById('step4-sub').innerText = 'Waiting for verification...';
+    }
+
+    function runGeneratorAnimation(user) {
+      const fill = document.getElementById('fillBar');
+      const statusText = document.getElementById('statusTextDisplay');
+
+      fill.style.width = '25%';
+      document.getElementById('step1').classList.add('active');
+      statusText.innerText = 'Locating account...';
+
+      setTimeout(() => {
+        document.getElementById('step1').classList.remove('active');
+        document.getElementById('step1').classList.add('completed');
+        document.getElementById('step1-icon').innerHTML = '<i class="fa-solid fa-check"></i>';
+        document.getElementById('step1-sub').innerText = 'Found: ' + user;
+
+        fill.style.width = '50%';
+        document.getElementById('step2').classList.add('active');
+        statusText.innerText = 'Generating item...';
+      }, 1100);
+
+      setTimeout(() => {
+        document.getElementById('step2').classList.remove('active');
+        document.getElementById('step2').classList.add('completed');
+        document.getElementById('step2-icon').innerHTML = '<i class="fa-solid fa-check"></i>';
+        document.getElementById('step2-sub').innerText = 'Item prepared: ' + currentItem;
+
+        fill.style.width = '75%';
+        document.getElementById('step3').classList.add('active');
+        statusText.innerText = 'Encrypting transfer...';
+      }, 2300);
+
+      setTimeout(() => {
+        document.getElementById('step3').classList.remove('active');
+        document.getElementById('step3').classList.add('completed');
+        document.getElementById('step3-icon').innerHTML = '<i class="fa-solid fa-check"></i>';
+        document.getElementById('step3-sub').innerText = 'Transfer encrypted ✓';
+
+        fill.style.width = '100%';
+        document.getElementById('step4').classList.add('active');
+        statusText.innerText = 'Action Required!';
+
+        document.getElementById('cpaInstructionBox').style.display = 'block';
+      }, 3500);
+    }
+
+    const sampleUsers = ['Liam_US', 'Noah_UK', 'Ethan_CA', 'Mason_AU', 'Emma_US', 'Oliver_UK', 'Ava_US', 'Lucas_CA'];
+    const sampleItems = ['Aurora Gragon', 'Titan Zero', 'Alien Trail', 'Brockodile Treadmill', 'Alien Treadmill', 'Pumpkin King'];
+
+    function triggerLiveToast() {
+      const randomUser = sampleUsers[Math.floor(Math.random() * sampleUsers.length)];
+      const randomItem = sampleItems[Math.floor(Math.random() * sampleItems.length)];
+
+      document.getElementById('toastUser').innerText = randomUser;
+      document.getElementById('toastItem').innerText = randomItem;
+
+      const toast = document.getElementById('claimToast');
+      toast.classList.add('show');
+
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
+    setInterval(() => {
+      if (Math.random() > 0.3) triggerLiveToast();
+    }, 9000);
+  </script>
+</body>
+</html>
